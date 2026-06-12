@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuh auf der Alm</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { overflow: hidden; height: 100vh; font-family: sans-serif; }
+
+    .sky {
+      position: absolute; width: 100%; height: 60%;
+      background: linear-gradient(180deg, #87CEEB 0%, #c9e8f5 100%);
+    }
+
+    .sun {
+      position: absolute; top: 40px; right: 120px;
+      width: 80px; height: 80px;
+      background: #FFE066; border-radius: 50%;
+      box-shadow: 0 0 40px 20px rgba(255,224,102,0.5);
+      animation: sunPulse 4s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%,100% { box-shadow: 0 0 40px 20px rgba(255,224,102,0.5); }
+      50%     { box-shadow: 0 0 60px 30px rgba(255,224,102,0.7); }
+    }
+
+    .cloud { position: absolute; background: white; border-radius: 50px; opacity: 0.9; }
+    .cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
+    .cloud-1 { width:120px; height:40px; top:60px;  left:-150px; animation: cm1 30s linear infinite; }
+    .cloud-1::before { width:60px; height:60px; top:-30px; left:15px; }
+    .cloud-1::after  { width:45px; height:45px; top:-22px; left:50px; }
+    .cloud-2 { width:90px;  height:30px; top:100px; left:-120px; animation: cm2 45s linear infinite; }
+    .cloud-2::before { width:45px; height:45px; top:-22px; left:10px; }
+    .cloud-2::after  { width:35px; height:35px; top:-16px; left:38px; }
+    .cloud-3 { width:100px; height:35px; top:35px;  left:-130px; animation: cm3 38s linear infinite; }
+    .cloud-3::before { width:50px; height:50px; top:-25px; left:12px; }
+    .cloud-3::after  { width:40px; height:40px; top:-19px; left:45px; }
+    @keyframes cm1 { from{left:-150px} to{left:110%} }
+    @keyframes cm2 { from{left:20%}   to{left:110%} }
+    @keyframes cm3 { from{left:55%}   to{left:110%} }
+
+    .mountains { position:absolute; bottom:38%; width:100%; height:220px; }
+    .mountain  { position:absolute; bottom:0; width:0; height:0; border-style:solid; }
+    .mountain-1 { border-width:0 160px 220px 160px; border-color:transparent transparent #6b7a5e transparent; left:-60px; }
+    .mountain-2 { border-width:0 200px 200px 200px; border-color:transparent transparent #7d8f6a transparent; left:200px; }
+    .mountain-3 { border-width:0 180px 190px 180px; border-color:transparent transparent #6b7a5e transparent; right:50px; }
+    .mountain-4 { border-width:0 220px 180px 220px; border-color:transparent transparent #8fa07a transparent; right:250px; }
+    .mountain-1::after { content:''; position:absolute; border-style:solid; border-width:0 40px 55px 40px; border-color:transparent transparent #eef5f0 transparent; top:-220px; left:-40px; }
+    .mountain-2::after { content:''; position:absolute; border-style:solid; border-width:0 50px 65px 50px; border-color:transparent transparent #eef5f0 transparent; top:-200px; left:-50px; }
+    .mountain-3::after { content:''; position:absolute; border-style:solid; border-width:0 45px 58px 45px; border-color:transparent transparent #eef5f0 transparent; top:-190px; left:-45px; }
+
+    .meadow-back {
+      position:absolute; bottom:0; width:100%; height:42%;
+      background: linear-gradient(180deg, #7db85a 0%, #5a9a2e 100%);
+    }
+    .meadow-front {
+      position:absolute; bottom:0; width:100%; height:28%;
+      background: linear-gradient(180deg, #6abf45 0%, #4e9e28 100%);
+      border-radius: 60% 60% 0 0 / 20px 20px 0 0;
+    }
+
+    .flowers { position:absolute; bottom:26%; width:100%; }
+    .flower  { position:absolute; font-size:1.4rem; animation:sway 3s ease-in-out infinite; transform-origin:bottom center; }
+    @keyframes sway { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+    .fence { position:absolute; bottom:27%; width:100%; height:40px; display:flex; align-items:center; }
+    .fence-post { width:10px; height:40px; background:#8B6914; border-radius:2px 2px 0 0; flex-shrink:0; margin-right:48px; }
+    .fence-rail   { position:absolute; width:100%; height:6px; background:#A0792A; top:10px; }
+    .fence-rail-2 { position:absolute; width:100%; height:6px; background:#A0792A; top:26px; }
+
+    /* ── COW ─────────────────────────────────── */
+
+    .cow-container {
+      position: absolute;
+      animation: cowRun 7s cubic-bezier(0.4,0,0.6,1) infinite;
+    }
+
+    /*
+      Runs from left, jumps over the fence at ~50% of screen,
+      lands and runs off right, then loops.
+      bottom 27% = fence level, 48% = peak of jump
+    */
+    @keyframes cowRun {
+      0%   { left: -220px; bottom: 27%; transform: rotate(0deg); }
+      33%  { left: 33%;    bottom: 27%; transform: rotate(0deg); }
+      44%  { left: 44%;    bottom: 40%; transform: rotate(-8deg); } /* take-off */
+      50%  { left: 50%;    bottom: 49%; transform: rotate(-2deg); } /* peak */
+      56%  { left: 56%;    bottom: 40%; transform: rotate(8deg);  } /* descent */
+      64%  { left: 64%;    bottom: 28%; transform: rotate(2deg);  } /* landing bounce */
+      67%  { left: 66%;    bottom: 27%; transform: rotate(0deg);  } /* settled */
+      88%  { left: 115%;   bottom: 27%; transform: rotate(0deg);  }
+      100% { left: 115%;   bottom: 27%; transform: rotate(0deg);  }
+    }
+
+    .cow { position:relative; width:200px; height:120px; }
+
+    .cow-body {
+      position:absolute; bottom:30px; left:30px;
+      width:130px; height:75px; background:white;
+      border-radius:40px 50px 30px 30px; border:2px solid #ccc;
+    }
+    .cow-body::before {
+      content:''; position:absolute;
+      width:40px; height:30px; background:#3a3a3a;
+      border-radius:50% 40% 60% 40%; top:10px; left:20px; transform:rotate(-10deg);
+    }
+    .cow-body::after {
+      content:''; position:absolute;
+      width:28px; height:22px; background:#3a3a3a;
+      border-radius:50%; top:35px; left:70px;
+    }
+
+    .cow-head {
+      position:absolute; bottom:55px; right:14px;
+      width:60px; height:52px; background:white;
+      border-radius:40% 50% 50% 40%; border:2px solid #ccc;
+    }
+    .cow-snout {
+      position:absolute; bottom:56px; right:8px;
+      width:34px; height:22px; background:#f5c0b0;
+      border-radius:50%; border:1px solid #e8a090;
+    }
+    .cow-eye {
+      position:absolute; bottom:90px; right:22px;
+      width:10px; height:10px; background:#222; border-radius:50%;
+      animation: eyeAnim 7s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    /* blink normally; squint happy at jump peak */
+    @keyframes eyeAnim {
+      0%,30%,38%,42%,100% { transform: scaleY(1) scaleX(1); }
+      34%  { transform: scaleY(0.1) scaleX(1); }          /* blink */
+      50%  { transform: scaleY(0.45) scaleX(1.4); }       /* happy squint */
+    }
+
+    .cow-ear {
+      position:absolute; bottom:96px; right:10px;
+      width:22px; height:14px; background:#f5c0b0;
+      border-radius:50%; border:2px solid #ccc; transform:rotate(-20deg);
+    }
+    .cow-horn-l { position:absolute; bottom:105px; right:40px; width:8px; height:18px; background:#d4b483; border-radius:50% 50% 0 0; transform:rotate(-15deg); }
+    .cow-horn-r { position:absolute; bottom:107px; right:20px; width:8px; height:16px; background:#d4b483; border-radius:50% 50% 0 0; transform:rotate(15deg); }
+
+    .chewing-flower {
+      position:absolute; bottom:52px; right:0; font-size:1.2rem;
+      animation: chew 0.7s ease-in-out infinite alternate;
+      transform-origin:left center;
+    }
+    @keyframes chew {
+      from { transform:rotate(-10deg) translateY(0); }
+      to   { transform:rotate(10deg)  translateY(-3px); }
+    }
+
+    .cow-bell {
+      position:absolute; bottom:62px; left:85px;
+      width:14px; height:18px; background:#c8a820;
+      border-radius:2px 2px 50% 50%; border:1px solid #a08010;
+      transform-origin:top center;
+      animation: bellRing 0.18s ease-in-out infinite alternate;
+    }
+    @keyframes bellRing { from{transform:rotate(-10deg)} to{transform:rotate(10deg)} }
+    .cow-bell::after {
+      content:''; position:absolute; width:6px; height:6px;
+      background:#a08010; border-radius:50%; bottom:-3px; left:4px;
+    }
+
+    /* Legs – fast run cycle */
+    .cow-leg {
+      position:absolute; bottom:0; width:16px; height:34px;
+      background:white; border-radius:0 0 4px 4px;
+      border:2px solid #ccc; border-top:none;
+      transform-origin:top center;
+    }
+    .cow-leg::after {
+      content:''; position:absolute; bottom:0; left:-1px;
+      width:18px; height:8px; background:#555; border-radius:0 0 4px 4px;
+    }
+    .leg-fl { left:100px; animation: legRun 0.32s ease-in-out infinite; }
+    .leg-fr { left:116px; animation: legRun 0.32s ease-in-out 0.16s infinite; }
+    .leg-bl { left: 42px; animation: legRun 0.32s ease-in-out 0.08s infinite; }
+    .leg-br { left: 58px; animation: legRun 0.32s ease-in-out 0.24s infinite; }
+    @keyframes legRun {
+      0%,100% { transform: rotate(32deg); }
+      50%     { transform: rotate(-32deg); }
+    }
+
+    /* Tail – fast wag while running */
+    .cow-tail {
+      position:absolute; bottom:60px; left:30px;
+      width:6px; height:40px; background:white;
+      border:2px solid #ccc; border-radius:0 0 50% 50%;
+      transform-origin:top center;
+      animation: tailRun 0.25s ease-in-out infinite;
+    }
+    .cow-tail::after {
+      content:''; position:absolute; bottom:-14px; left:-8px;
+      width:20px; height:16px; background:#888; border-radius:50%;
+    }
+    @keyframes tailRun { 0%,100%{transform:rotate(-40deg)} 50%{transform:rotate(40deg)} }
+
+    /* Speech bubble – fades in at jump peak */
+    .speech-bubble {
+      position:absolute; top:-58px; left:10px;
+      background:white; border:2px solid #bbb; border-radius:14px;
+      padding:5px 12px; font-size:1rem; font-weight:bold; color:#333;
+      white-space:nowrap; pointer-events:none;
+      opacity:0; transform:scale(0.5) translateY(6px);
+      animation: bubbleAnim 7s ease-in-out infinite;
+    }
+    .speech-bubble::after {
+      content:''; position:absolute; bottom:-9px; left:18px;
+      border-left:7px solid transparent; border-right:7px solid transparent;
+      border-top:9px solid white;
+    }
+    .speech-bubble::before {
+      content:''; position:absolute; bottom:-11px; left:17px;
+      border-left:8px solid transparent; border-right:8px solid transparent;
+      border-top:10px solid #bbb;
+    }
+    @keyframes bubbleAnim {
+      0%,41%,68%,100% { opacity:0; transform:scale(0.5) translateY(6px); }
+      49%  { opacity:1; transform:scale(1.08) translateY(0); }
+      51%  { opacity:1; transform:scale(1)    translateY(0); }
+      63%  { opacity:1; transform:scale(1)    translateY(0); }
+      66%  { opacity:0; transform:scale(0.8)  translateY(4px); }
+    }
+
+    /* Sparkles during jump */
+    .sparkle { position:absolute; font-size:1.1rem; opacity:0; animation:sparkleAnim 7s ease-in-out infinite; }
+    .sparkle-1 { top:-18px; left:-10px; }
+    .sparkle-2 { top:-28px; left:85px;  animation-delay:0.12s; }
+    .sparkle-3 { top:-12px; left:175px; animation-delay:0.22s; }
+    @keyframes sparkleAnim {
+      0%,40%,67%,100% { opacity:0; transform:scale(0) rotate(0deg); }
+      50% { opacity:1; transform:scale(1.3) rotate(25deg); }
+      60% { opacity:0.5; transform:scale(0.7) rotate(-15deg); }
+    }
+
+    .bird { position:absolute; font-size:1rem; animation:flyBird linear infinite; opacity:0.8; }
+    .bird-1 { top:80px; animation-duration:20s; }
+    .bird-2 { top:55px; animation-duration:25s; animation-delay:8s; }
+    @keyframes flyBird { from{left:-5%} to{left:105%} }
+
+    /* ── FELICIA ──────────────────────────────────── */
+    .felicia-container {
+      position: absolute;
+      z-index: 10;
+      animation: feliciaPath 12s ease-in-out infinite;
+    }
+    @keyframes feliciaPath {
+      0%   { left: 110%; top: 14%; }
+      18%  { left: 54%;  top: 10%; }
+      20%  { left: 52%;  top: 10%; }
+      72%  { left: 44%;  top: 10%; }
+      88%  { left: -12%; top: 7%;  }
+      100% { left: -12%; top: 7%;  }
+    }
+
+    .felicia-bird {
+      font-size: 3rem;
+      display: block;
+      line-height: 1;
+      animation: feliciaBob 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes feliciaBob {
+      from { transform: scaleX(-1) translateY(0px)  rotate(-12deg); }
+      to   { transform: scaleX(-1) translateY(-9px) rotate(7deg);   }
+    }
+
+    /* Bubble appears below the bird, tail points up */
+    .felicia-bubble {
+      position: absolute;
+      top: 46px; left: -40px;
+      background: white;
+      border: 2px solid #7ab0e8;
+      border-radius: 16px;
+      padding: 7px 15px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #223;
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.7) translateY(6px);
+      animation: feliciaBubble 12s ease-in-out infinite;
+    }
+    /* Tail pointing upward */
+    .felicia-bubble::before {
+      content: '';
+      position: absolute;
+      top: -11px; left: 28px;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-bottom: 11px solid #7ab0e8;
+    }
+    .felicia-bubble::after {
+      content: '';
+      position: absolute;
+      top: -8px; left: 30px;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 9px solid white;
+    }
+    @keyframes feliciaBubble {
+      0%,  20%, 78%, 100% { opacity: 0; transform: scale(0.7) translateY(6px); }
+      27%  { opacity: 1;   transform: scale(1.06) translateY(0); }
+      30%, 68% { opacity: 1; transform: scale(1) translateY(0); }
+      74%  { opacity: 0;   transform: scale(0.8) translateY(4px); }
+    }
+
+    /* Music notes float upward */
+    .felicia-note {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fn1 { top: -5px;  left: 5px; animation: noteFly1 12s ease-in-out infinite; }
+    .fn2 { top: -8px;  left: 35px; animation: noteFly2 12s ease-in-out infinite; }
+    .fn3 { top: -2px;  left: -12px; animation: noteFly3 12s ease-in-out infinite; }
+
+    @keyframes noteFly1 {
+      0%, 22%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+      28% { opacity: 1; transform: translateY(-10px) rotate(-12deg); }
+      52% { opacity: 0.5; transform: translateY(-42px) rotate(10deg); }
+      62% { opacity: 0; transform: translateY(-58px) rotate(-5deg); }
+    }
+    @keyframes noteFly2 {
+      0%, 26%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+      32% { opacity: 1; transform: translateY(-8px) rotate(15deg); }
+      56% { opacity: 0.5; transform: translateY(-44px) rotate(-8deg); }
+      66% { opacity: 0; transform: translateY(-60px) rotate(5deg); }
+    }
+    @keyframes noteFly3 {
+      0%, 30%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+      36% { opacity: 1; transform: translateY(-12px) rotate(-8deg); }
+      60% { opacity: 0.5; transform: translateY(-46px) rotate(12deg); }
+      70% { opacity: 0; transform: translateY(-62px) rotate(-4deg); }
+    }
+
+    .title {
+      position:absolute; top:18px; left:50%; transform:translateX(-50%);
+      color:white; font-size:1.6rem; font-weight:bold;
+      text-shadow:2px 2px 6px rgba(0,0,0,0.3); white-space:nowrap; letter-spacing:1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky"></div>
+  <div class="sun"></div>
+
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+
+  <div class="bird bird-1">🐦</div>
+  <div class="bird bird-2">🐦</div>
+
+  <div class="mountains">
+    <div class="mountain mountain-1"></div>
+    <div class="mountain mountain-2"></div>
+    <div class="mountain mountain-3"></div>
+    <div class="mountain mountain-4"></div>
+  </div>
+
+  <div class="meadow-back"></div>
+
+  <div class="flowers">
+    <span class="flower" style="left:5%;  animation-delay:0s">🌼</span>
+    <span class="flower" style="left:12%; animation-delay:0.5s">🌸</span>
+    <span class="flower" style="left:20%; animation-delay:1s">🌺</span>
+    <span class="flower" style="left:28%; animation-delay:0.3s">🌼</span>
+    <span class="flower" style="left:38%; animation-delay:0.8s">🌸</span>
+    <span class="flower" style="left:60%; animation-delay:0.2s">🌼</span>
+    <span class="flower" style="left:70%; animation-delay:1.2s">🌺</span>
+    <span class="flower" style="left:78%; animation-delay:0.6s">🌸</span>
+    <span class="flower" style="left:86%; animation-delay:0.9s">🌼</span>
+    <span class="flower" style="left:93%; animation-delay:0.1s">🌺</span>
+  </div>
+
+  <div class="fence">
+    <div class="fence-rail"></div>
+    <div class="fence-rail-2"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div><div class="fence-post"></div>
+    <div class="fence-post"></div>
+  </div>
+
+  <div class="meadow-front"></div>
+
+  <div class="cow-container">
+    <div class="cow">
+      <div class="sparkle sparkle-1">✨</div>
+      <div class="sparkle sparkle-2">⭐</div>
+      <div class="sparkle sparkle-3">✨</div>
+      <div class="speech-bubble">Muuuh! 🎉</div>
+      <div class="cow-tail"></div>
+      <div class="cow-body"></div>
+      <div class="cow-bell"></div>
+      <div class="cow-horn-l"></div>
+      <div class="cow-horn-r"></div>
+      <div class="cow-head"></div>
+      <div class="cow-ear"></div>
+      <div class="cow-eye"></div>
+      <div class="cow-snout"></div>
+      <div class="chewing-flower">🌸</div>
+      <div class="cow-leg leg-bl"></div>
+      <div class="cow-leg leg-br"></div>
+      <div class="cow-leg leg-fl"></div>
+      <div class="cow-leg leg-fr"></div>
+    </div>
+  </div>
+
+  <div class="felicia-container">
+    <div class="felicia-note fn1">♪</div>
+    <div class="felicia-note fn2">♫</div>
+    <div class="felicia-note fn3">♩</div>
+    <div class="felicia-bird">🐦</div>
+    <div class="felicia-bubble">Ich bin Felicia ♪</div>
+  </div>
+
+  <p class="title">🏔️ Kuh auf der Alm 🏔️</p>
+
+</body>
+</html>
