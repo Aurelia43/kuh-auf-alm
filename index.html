@@ -339,6 +339,226 @@
       70% { opacity: 0; transform: translateY(-62px) rotate(-4deg); }
     }
 
+    /* ── MINZO ──────────────────────────────────── */
+    .minzo-container {
+      position: absolute;
+      bottom: 27%;
+      z-index: 8;
+      animation: minzoPath 15s ease-in-out infinite;
+    }
+    @keyframes minzoPath {
+      0%   { left: -110px; }
+      22%  { left: 63%;    }
+      78%  { left: 65%;    }
+      94%  { left: 115%;   }
+      100% { left: 115%;   }
+    }
+
+    .minzo-char {
+      position: relative;
+      width: 80px;
+      height: 120px;
+      animation: minzoBob 0.32s ease-in-out infinite alternate;
+    }
+    @keyframes minzoBob {
+      from { transform: translateY(0px);  }
+      to   { transform: translateY(-4px); }
+    }
+
+    /* Hair */
+    .minzo-hair {
+      position: absolute;
+      top: 0; left: 10px;
+      width: 50px; height: 24px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .spike {
+      flex-shrink: 0;
+      width: 8px;
+      border-radius: 50% 50% 0 0;
+      transform-origin: bottom center;
+    }
+    .sp1 { height: 12px; background: #111;                                        transform: rotate(-24deg); }
+    .sp2 { height: 20px; background: linear-gradient(to top, #111, #9b1dca);      transform: rotate(-8deg);  }
+    .sp3 { height: 25px; background: #111;                                        transform: rotate(0deg);   }
+    .sp4 { height: 18px; background: linear-gradient(to top, #111, #9b1dca);      transform: rotate(8deg);   }
+    .sp5 { height: 11px; background: #111;                                        transform: rotate(22deg);  }
+
+    /* Head */
+    .minzo-head {
+      position: absolute;
+      top: 20px; left: 16px;
+      width: 42px; height: 40px;
+      background: #f5c5a0;
+      border-radius: 50%;
+      border: 2px solid #d4a070;
+    }
+    /* Sunglasses */
+    .minzo-shades {
+      position: absolute;
+      top: 11px; left: 4px;
+      width: 34px; height: 10px;
+    }
+    .minzo-shades::before {
+      content: ''; position: absolute;
+      left: 0; top: 0;
+      width: 13px; height: 9px;
+      background: #111; border-radius: 3px;
+    }
+    .minzo-shades::after {
+      content: ''; position: absolute;
+      right: 0; top: 0;
+      width: 13px; height: 9px;
+      background: #111; border-radius: 3px;
+    }
+    /* Smirk */
+    .minzo-smirk {
+      position: absolute;
+      bottom: 9px; left: 50%;
+      transform: translateX(-50%);
+      width: 16px; height: 7px;
+      border-bottom: 2px solid #aa6040;
+      border-radius: 0 0 50% 50%;
+    }
+
+    /* Leather jacket */
+    .minzo-body {
+      position: absolute;
+      top: 59px; left: 12px;
+      width: 46px; height: 38px;
+      background: #1a1a2e;
+      border-radius: 6px 6px 3px 3px;
+      border: 1px solid #2d2d50;
+      overflow: visible;
+    }
+    /* V-collar */
+    .minzo-body::before {
+      content: ''; position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 16px solid #f5c5a0;
+    }
+
+    /* Guitar */
+    .minzo-guitar {
+      position: absolute;
+      right: -28px; top: -10px;
+      font-size: 2rem; line-height: 1;
+      transform-origin: top center;
+      animation: guitarStrum 0.24s ease-in-out infinite alternate;
+    }
+    @keyframes guitarStrum {
+      from { transform: rotate(-9deg);  }
+      to   { transform: rotate(6deg);   }
+    }
+
+    /* Legs */
+    .minzo-legs {
+      position: absolute;
+      bottom: 0; left: 19px;
+      display: flex; gap: 6px;
+    }
+    .mleg {
+      width: 14px; height: 30px;
+      background: #2c2c54;
+      border-radius: 0 0 3px 3px;
+      transform-origin: top center;
+      position: relative;
+    }
+    .mleg::after {
+      content: ''; position: absolute;
+      bottom: 0; left: -2px;
+      width: 18px; height: 7px;
+      background: #1a1a1a; border-radius: 0 4px 4px 0;
+    }
+    .mleg-l { animation: mlegWalk 0.32s ease-in-out infinite; }
+    .mleg-r { animation: mlegWalk 0.32s ease-in-out 0.16s infinite; }
+    @keyframes mlegWalk {
+      0%,100% { transform: rotate(26deg);  }
+      50%     { transform: rotate(-26deg); }
+    }
+
+    /* Speech bubble */
+    .minzo-bubble {
+      position: absolute;
+      top: -64px; left: -20px;
+      background: white;
+      border: 2px solid #9b1dca;
+      border-radius: 14px;
+      padding: 6px 13px;
+      font-size: 0.9rem; font-weight: bold;
+      color: #1a0530; white-space: nowrap;
+      opacity: 0; transform: scale(0.7);
+      pointer-events: none;
+      animation: minzoBubble 15s ease-in-out infinite;
+    }
+    .minzo-bubble::after {
+      content: ''; position: absolute;
+      bottom: -9px; left: 22px;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid white;
+    }
+    .minzo-bubble::before {
+      content: ''; position: absolute;
+      bottom: -12px; left: 21px;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 12px solid #9b1dca;
+    }
+    @keyframes minzoBubble {
+      0%,  23%, 80%, 100% { opacity: 0; transform: scale(0.7) translateY(5px); }
+      28%  { opacity: 1; transform: scale(1.08) translateY(0); }
+      30%, 72% { opacity: 1; transform: scale(1) translateY(0); }
+      77%  { opacity: 0; transform: scale(0.8) translateY(3px); }
+    }
+
+    /* Lightning / rock energy */
+    .minzo-lightning {
+      position: absolute;
+      font-size: 1.2rem; opacity: 0;
+      pointer-events: none;
+      animation: mLightning 15s ease-in-out infinite;
+    }
+    .ml1 { top: -24px; left: -18px; }
+    .ml2 { top: -18px; left: 62px; animation-delay: 0.28s; }
+    @keyframes mLightning {
+      0%, 23%, 75%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      28% { opacity: 1; transform: scale(1.4) rotate(-20deg); }
+      34% { opacity: 0.3; transform: scale(0.9) rotate(10deg); }
+      40% { opacity: 1; transform: scale(1.2) rotate(-8deg); }
+      70% { opacity: 0.8; transform: scale(1) rotate(0deg); }
+      74% { opacity: 0; transform: scale(0.3); }
+    }
+
+    /* Floating notes */
+    .minzo-note { position: absolute; opacity: 0; pointer-events: none; }
+    .mnz1 { top: -8px;  left: 8px;  font-size: 1.1rem; animation: mnzNote1 15s ease-in-out infinite; }
+    .mnz2 { top: -12px; left: 36px; font-size: 0.9rem; animation: mnzNote2 15s ease-in-out infinite; }
+    .mnz3 { top: -4px;  left: 64px; font-size: 1rem;   animation: mnzNote3 15s ease-in-out infinite; }
+    @keyframes mnzNote1 {
+      0%, 26%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+      32%  { opacity: 1; transform: translateY(-11px) rotate(-12deg); }
+      55%  { opacity: 0.5; transform: translateY(-44px) rotate(10deg); }
+      65%  { opacity: 0; transform: translateY(-62px); }
+    }
+    @keyframes mnzNote2 {
+      0%, 30%, 100% { opacity: 0; transform: translateY(0); }
+      36%  { opacity: 1; transform: translateY(-10px) rotate(14deg); }
+      58%  { opacity: 0.5; transform: translateY(-46px) rotate(-9deg); }
+      68%  { opacity: 0; transform: translateY(-64px); }
+    }
+    @keyframes mnzNote3 {
+      0%, 34%, 100% { opacity: 0; transform: translateY(0); }
+      40%  { opacity: 1; transform: translateY(-13px) rotate(-11deg); }
+      62%  { opacity: 0.5; transform: translateY(-48px) rotate(12deg); }
+      72%  { opacity: 0; transform: translateY(-66px); }
+    }
+
     .title {
       position:absolute; top:18px; left:50%; transform:translateX(-50%);
       color:white; font-size:1.6rem; font-weight:bold;
@@ -424,6 +644,35 @@
     <div class="felicia-note fn3">♩</div>
     <div class="felicia-bird">🐦</div>
     <div class="felicia-bubble">Ich bin Felicia ♪</div>
+  </div>
+
+  <div class="minzo-container">
+    <div class="minzo-lightning ml1">⚡</div>
+    <div class="minzo-lightning ml2">⚡</div>
+    <div class="minzo-note mnz1">♪</div>
+    <div class="minzo-note mnz2">🎵</div>
+    <div class="minzo-note mnz3">♫</div>
+    <div class="minzo-bubble">Ich bin Minzo! Jo! 🤘</div>
+    <div class="minzo-char">
+      <div class="minzo-hair">
+        <div class="spike sp1"></div>
+        <div class="spike sp2"></div>
+        <div class="spike sp3"></div>
+        <div class="spike sp4"></div>
+        <div class="spike sp5"></div>
+      </div>
+      <div class="minzo-head">
+        <div class="minzo-shades"></div>
+        <div class="minzo-smirk"></div>
+      </div>
+      <div class="minzo-body">
+        <div class="minzo-guitar">🎸</div>
+      </div>
+      <div class="minzo-legs">
+        <div class="mleg mleg-l"></div>
+        <div class="mleg mleg-r"></div>
+      </div>
+    </div>
   </div>
 
   <p class="title">🏔️ Kuh auf der Alm 🏔️</p>
